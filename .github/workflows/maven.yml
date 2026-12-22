@@ -35,6 +35,14 @@ jobs:
           java-version: 21
           cache: maven
 
+      - name: Controllo configurazione
+        env:
+          SONAR_PROJECT_KEY: ${{ secrets.SONAR_PROJECT_KEY || vars.SONAR_PROJECT_KEY }}
+          SONAR_ORGANIZATION: ${{ secrets.SONAR_ORGANIZATION || vars.SONAR_ORGANIZATION }}
+        run: |
+          echo "projectKey: ${#SONAR_PROJECT_KEY} caratteri"
+          echo "organization: ${#SONAR_ORGANIZATION} caratteri"
+
       - name: Build e analisi
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
